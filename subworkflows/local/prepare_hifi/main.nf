@@ -16,7 +16,7 @@ workflow PREPARE_HIFI {
         }
         LIMA(hifireads, params.pacbio_primers)
         TO_FASTQ(LIMA.out.bam, false)
-        TO_FASTQ.out.set { hifireads }
+        TO_FASTQ.out.other.set { hifireads }
         ch_versions.mix(LIMA.out.versions).mix(TO_FASTQ.out.versions)
     }
     versions = ch_versions
